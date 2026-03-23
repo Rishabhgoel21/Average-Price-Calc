@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Average Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #FFFFFF;
+      color: #111111;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* Header */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #B45309;
+      background: #FEF3C7;
+      border: 1px solid #F59E0B;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 34px;
+      font-weight: 800;
+      color: #0F0F0F;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    h1 span { color: #D97706; }
+
+    .subtitle {
+      font-size: 14px;
+      color: #6B7280;
+      font-weight: 500;
+      margin-bottom: 36px;
+    }
+
+    /* Ticker */
+    .ticker-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .ticker-input {
+      background: #F9FAFB;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 14px;
+      width: 220px;
+      outline: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .ticker-input::placeholder {
+      text-transform: none;
+      letter-spacing: 0;
+      color: #C4C9D4;
+      font-weight: 500;
+    }
+
+    .ticker-input:focus {
+      border-color: #D97706;
+      box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
+    }
+
+    .ticker-badge {
+      display: none;
+      font-size: 12px;
+      font-weight: 800;
+      color: #B45309;
+      background: #FEF3C7;
+      padding: 5px 12px;
+      border-radius: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    /* Table */
+    .col-grid {
+      display: grid;
+      grid-template-columns: 1fr 90px 1fr 38px;
+      gap: 10px;
+    }
+
+    .table-header {
+      padding: 0 4px 10px;
+      border-bottom: 2px solid #F3F4F6;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+
+    .table-header span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+    }
+
+    /* Entry row */
+    .entry-row {
+      align-items: center;
+      padding: 7px 4px;
+      border-bottom: 1px solid #F3F4F6;
+      transition: background 0.1s;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .entry-row:hover { background: #FAFAFA; border-radius: 6px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Inputs */
+    .input-wrap { position: relative; }
+
+    .input-prefix {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      font-weight: 700;
+      color: #9CA3AF;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .avg-input, .avg-input-plain {
+      width: 100%;
+      background: #F9FAFB;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .avg-input          { padding: 9px 10px 9px 28px; }
+    .avg-input-plain    { padding: 9px 10px; }
+
+    .avg-input:focus, .avg-input-plain:focus {
+      border-color: #D97706;
+      box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
+    }
+
+    .avg-input::placeholder, .avg-input-plain::placeholder {
+      color: #C4C9D4;
+      font-weight: 500;
+    }
+
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    input[type=number] { -moz-appearance: textfield; }
+
+    /* Mode toggle */
+    .mode-toggle {
+      display: flex;
+      background: #F3F4F6;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      overflow: hidden;
+      height: 38px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #9CA3AF;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: #D97706;
+      color: #FFFFFF;
+    }
+
+    /* Remove button */
+    .remove-btn {
+      background: transparent;
+      border: none;
+      color: #D1D5DB;
+      font-size: 20px;
+      cursor: pointer;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: all 0.15s;
+      line-height: 1;
+    }
+
+    .remove-btn:hover:not(:disabled) {
+      color: #EF4444;
+      background: #FEF2F2;
+    }
+
+    .remove-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    /* Add button */
+    .add-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #FAFAFA;
+      border: 1.5px dashed #D1D5DB;
+      border-radius: 8px;
+      color: #6B7280;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 11px 16px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      border-color: #D97706;
+      color: #D97706;
+      background: #FFFBEB;
+    }
+
+    .add-btn .plus { font-size: 20px; font-weight: 400; line-height: 1; }
+    .add-btn .entry-count { margin-left: auto; font-size: 11px; color: #D1D5DB; font-weight: 600; }
+
+    /* Results card */
+    .results-card {
+      margin-top: 32px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .results-header {
+      background: #F9FAFB;
+      padding: 12px 20px;
+      border-bottom: 1.5px solid #E5E7EB;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .results-status {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10B981;
+      display: none;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.5; }
+    }
+
+    .reset-btn {
+      background: transparent;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 6px;
+      color: #9CA3AF;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 4px 12px;
+      transition: all 0.15s;
+    }
+
+    .reset-btn:hover { background: #F3F4F6; color: #374151; }
+
+    .results-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #FFFFFF;
+    }
+
+    .result-cell {
+      padding: 28px 24px 24px;
+    }
+
+    .result-cell:first-child { border-right: 1.5px solid #F3F4F6; }
+
+    .result-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      margin-bottom: 10px;
+    }
+
+    .result-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: #0F0F0F;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .result-currency {
+      font-size: 18px;
+      font-weight: 700;
+      color: #D97706;
+      vertical-align: super;
+    }
+
+    .result-empty { color: #E5E7EB; font-weight: 300; }
+
+    .result-sub {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #6B7280;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      h1 { font-size: 26px; }
+      .col-grid { grid-template-columns: 1fr 80px 1fr 38px; }
+      .results-body { grid-template-columns: 1fr; }
+      .result-cell:first-child { border-right: none; border-bottom: 1.5px solid #F3F4F6; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="badge">Position Tool</div>
+    <h1>Stock Average <span>Calculator</span></h1>
+    <p class="subtitle">Compute weighted average price across multiple buy levels</p>
+
+    <!-- Ticker -->
+    <div class="ticker-row">
+      <input class="ticker-input" id="tickerInput" type="text" placeholder="Symbol (e.g. RELIANCE)" maxlength="20" />
+      <span class="ticker-badge" id="tickerBadge"></span>
+    </div>
+
+    <!-- Table -->
+    <div class="col-grid table-header">
+      <span>Buy Price</span>
+      <span>Mode</span>
+      <span>Qty / Amount</span>
+      <span></span>
+    </div>
+
+    <div id="rowsContainer"></div>
+
+    <!-- Add button -->
+    <button class="add-btn" id="addBtn">
+      <span class="plus">+</span>
+      Add buy level
+      <span class="entry-count" id="entryCount">5 entries</span>
+    </button>
+
+    <!-- Results -->
+    <div class="results-card">
+      <div class="results-header">
+        <span class="results-status">
+          <span class="pulse-dot" id="pulseDot"></span>
+          <span id="statusText">Awaiting input</span>
+        </span>
+        <button class="reset-btn" id="resetBtn">↺ Reset</button>
+      </div>
+      <div class="results-body">
+        <div class="result-cell">
+          <div class="result-label">Total Invested</div>
+          <div class="result-value" id="totalInvested"><span class="result-empty">—</span></div>
+          <div class="result-sub" id="totalShares"></div>
+        </div>
+        <div class="result-cell">
+          <div class="result-label">Average Price</div>
+          <div class="result-value" id="avgPrice"><span class="result-empty">—</span></div>
+          <div class="result-sub" id="avgSub"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const generateId = () => Math.random().toString(36).substr(2, 9);
+
+    let rows = Array.from({ length: 5 }, () => ({
+      id: generateId(), price: "", mode: "qty", qty: "", amount: ""
+    }));
+
+    let ticker = "";
+
+    // ── Helpers ──────────────────────────────────────────────
+    const fmt = (n, dec = 2) =>
+      n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+    // ── Render ───────────────────────────────────────────────
+    function render() {
+      const container = document.getElementById("rowsContainer");
+      container.innerHTML = "";
+
+      rows.forEach((row) => {
+        const div = document.createElement("div");
+        div.className = "col-grid entry-row fadeIn";
+        div.dataset.id = row.id;
+
+        // Price cell
+        div.innerHTML = `
+          <div class="input-wrap">
+            <span class="input-prefix">₹</span>
+            <input class="avg-input price-input" type="number" placeholder="0.00"
+              value="${row.price}" min="0" step="0.05" />
+          </div>
+
+          <div class="mode-toggle">
+            <button class="mode-btn ${row.mode === 'qty' ? 'active' : ''}" data-mode="qty">Qty</button>
+            <button class="mode-btn ${row.mode === 'amount' ? 'active' : ''}" data-mode="amount">Amt</button>
+          </div>
+
+          <div class="input-wrap">
+            ${row.mode === "amount" ? '<span class="input-prefix">₹</span>' : ""}
+            <input class="${row.mode === 'amount' ? 'avg-input' : 'avg-input-plain'} secondary-input"
+              type="number"
+              placeholder="${row.mode === 'qty' ? 'No. of shares' : 'Amount (₹)'}"
+              value="${row.mode === 'qty' ? row.qty : row.amount}"
+              min="0" step="${row.mode === 'qty' ? '1' : '100'}" />
+          </div>
+
+          <button class="remove-btn" ${rows.length <= 1 ? "disabled" : ""}>×</button>
+        `;
+
+        // Price input
+        div.querySelector(".price-input").addEventListener("input", (e) => {
+          row.price = e.target.value;
+          updateResults();
+        });
+
+        // Mode buttons
+        div.querySelectorAll(".mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const newMode = btn.dataset.mode;
+            if (row.mode === newMode) return;
+            row.mode = newMode;
+            row.qty = "";
+            row.amount = "";
+            render();
+          });
+        });
+
+        // Secondary input
+        div.querySelector(".secondary-input").addEventListener("input", (e) => {
+          if (row.mode === "qty") row.qty = e.target.value;
+          else row.amount = e.target.value;
+          updateResults();
+        });
+
+        // Remove
+        div.querySelector(".remove-btn").addEventListener("click", () => {
+          if (rows.length <= 1) return;
+          rows = rows.filter((r) => r.id !== row.id);
+          render();
+        });
+
+        container.appendChild(div);
+      });
+
+      document.getElementById("entryCount").textContent = `${rows.length} entries`;
+      updateResults();
+    }
+
+    // ── Results ──────────────────────────────────────────────
+    function updateResults() {
+      const validRows = rows.filter((r) => {
+        const p = parseFloat(r.price);
+        if (!p || p <= 0) return false;
+        if (r.mode === "qty") { const q = parseFloat(r.qty); return q && q > 0; }
+        else { const a = parseFloat(r.amount); return a && a > 0; }
+      });
+
+      let totalQty = 0, totalAmount = 0;
+      validRows.forEach((r) => {
+        const p = parseFloat(r.price);
+        if (r.mode === "qty") {
+          const q = parseFloat(r.qty); totalQty += q; totalAmount += p * q;
+        } else {
+          const a = parseFloat(r.amount); totalQty += a / p; totalAmount += a;
+        }
+      });
+
+      const avgPrice = totalQty > 0 ? totalAmount / totalQty : 0;
+      const hasResults = validRows.length > 0;
+
+      // Status
+      document.getElementById("pulseDot").style.display = hasResults ? "inline-block" : "none";
+      document.getElementById("statusText").textContent = hasResults
+        ? `${validRows.length} entr${validRows.length === 1 ? "y" : "ies"} computed`
+        : "Awaiting input";
+
+      // Total invested
+      const totalEl = document.getElementById("totalInvested");
+      const sharesEl = document.getElementById("totalShares");
+      if (hasResults) {
+        totalEl.innerHTML = `<span class="result-currency">₹</span>${fmt(totalAmount)}`;
+        sharesEl.textContent = `${fmt(totalQty, totalQty % 1 === 0 ? 0 : 2)} shares total`;
+      } else {
+        totalEl.innerHTML = `<span class="result-empty">—</span>`;
+        sharesEl.textContent = "";
+      }
+
+      // Avg price
+      const avgEl = document.getElementById("avgPrice");
+      const avgSubEl = document.getElementById("avgSub");
+      if (hasResults) {
+        avgEl.innerHTML = `<span class="result-currency">₹</span>${fmt(avgPrice)}`;
+        avgSubEl.textContent = ticker ? `per share · ${ticker}` : "per share";
+      } else {
+        avgEl.innerHTML = `<span class="result-empty">—</span>`;
+        avgSubEl.textContent = "";
+      }
+    }
+
+    // ── Ticker ───────────────────────────────────────────────
+    document.getElementById("tickerInput").addEventListener("input", (e) => {
+      ticker = e.target.value.toUpperCase();
+      e.target.value = ticker;
+      const badge = document.getElementById("tickerBadge");
+      badge.textContent = ticker;
+      badge.style.display = ticker ? "inline-block" : "none";
+      updateResults();
+    });
+
+    // ── Add row ──────────────────────────────────────────────
+    document.getElementById("addBtn").addEventListener("click", () => {
+      rows.push({ id: generateId(), price: "", mode: "qty", qty: "", amount: "" });
+      render();
+    });
+
+    // ── Reset ────────────────────────────────────────────────
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      rows = Array.from({ length: 5 }, () => ({
+        id: generateId(), price: "", mode: "qty", qty: "", amount: ""
+      }));
+      ticker = "";
+      document.getElementById("tickerInput").value = "";
+      document.getElementById("tickerBadge").style.display = "none";
+      render();
+    });
+
+    // ── Init ─────────────────────────────────────────────────
+    render();
+  </script>
+</body>
+</html>
