@@ -22,7 +22,7 @@
       padding: 48px 24px 80px;
     }
 
-    /* Header */
+    /* ── Header ── */
     .badge {
       display: inline-block;
       font-size: 11px;
@@ -55,7 +55,7 @@
       margin-bottom: 36px;
     }
 
-    /* Ticker */
+    /* ── Ticker ── */
     .ticker-row {
       display: flex;
       align-items: center;
@@ -78,18 +78,8 @@
       text-transform: uppercase;
       transition: border-color 0.15s, box-shadow 0.15s;
     }
-
-    .ticker-input::placeholder {
-      text-transform: none;
-      letter-spacing: 0;
-      color: #C4C9D4;
-      font-weight: 500;
-    }
-
-    .ticker-input:focus {
-      border-color: #D97706;
-      box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
-    }
+    .ticker-input::placeholder { text-transform: none; letter-spacing: 0; color: #C4C9D4; font-weight: 500; }
+    .ticker-input:focus { border-color: #D97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.1); }
 
     .ticker-badge {
       display: none;
@@ -102,7 +92,7 @@
       letter-spacing: 0.08em;
     }
 
-    /* Table */
+    /* ── Table ── */
     .col-grid {
       display: grid;
       grid-template-columns: 1fr 90px 1fr 38px;
@@ -124,7 +114,6 @@
       color: #9CA3AF;
     }
 
-    /* Entry row */
     .entry-row {
       align-items: center;
       padding: 7px 4px;
@@ -140,7 +129,7 @@
       to   { opacity: 1; transform: translateY(0); }
     }
 
-    /* Inputs */
+    /* ── Inputs ── */
     .input-wrap { position: relative; }
 
     .input-prefix {
@@ -168,24 +157,21 @@
       transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .avg-input          { padding: 9px 10px 9px 28px; }
-    .avg-input-plain    { padding: 9px 10px; }
+    .avg-input       { padding: 9px 10px 9px 28px; }
+    .avg-input-plain { padding: 9px 10px; }
 
     .avg-input:focus, .avg-input-plain:focus {
       border-color: #D97706;
       box-shadow: 0 0 0 3px rgba(217,119,6,0.1);
     }
 
-    .avg-input::placeholder, .avg-input-plain::placeholder {
-      color: #C4C9D4;
-      font-weight: 500;
-    }
+    .avg-input::placeholder, .avg-input-plain::placeholder { color: #C4C9D4; font-weight: 500; }
 
     input[type=number]::-webkit-inner-spin-button,
     input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
     input[type=number] { -moz-appearance: textfield; }
 
-    /* Mode toggle */
+    /* ── Mode toggle ── */
     .mode-toggle {
       display: flex;
       background: #F3F4F6;
@@ -209,12 +195,9 @@
       transition: all 0.15s;
     }
 
-    .mode-btn.active {
-      background: #D97706;
-      color: #FFFFFF;
-    }
+    .mode-btn.active { background: #D97706; color: #FFFFFF; }
 
-    /* Remove button */
+    /* ── Remove btn ── */
     .remove-btn {
       background: transparent;
       border: none;
@@ -231,17 +214,10 @@
       line-height: 1;
     }
 
-    .remove-btn:hover:not(:disabled) {
-      color: #EF4444;
-      background: #FEF2F2;
-    }
+    .remove-btn:hover:not(:disabled) { color: #EF4444; background: #FEF2F2; }
+    .remove-btn:disabled { opacity: 0.3; cursor: default; }
 
-    .remove-btn:disabled {
-      opacity: 0.3;
-      cursor: default;
-    }
-
-    /* Add button */
+    /* ── Add btn ── */
     .add-btn {
       display: flex;
       align-items: center;
@@ -261,16 +237,11 @@
       transition: all 0.2s;
     }
 
-    .add-btn:hover {
-      border-color: #D97706;
-      color: #D97706;
-      background: #FFFBEB;
-    }
-
+    .add-btn:hover { border-color: #D97706; color: #D97706; background: #FFFBEB; }
     .add-btn .plus { font-size: 20px; font-weight: 400; line-height: 1; }
     .add-btn .entry-count { margin-left: auto; font-size: 11px; color: #D1D5DB; font-weight: 600; }
 
-    /* Results card */
+    /* ── Results card ── */
     .results-card {
       margin-top: 32px;
       border: 1.5px solid #E5E7EB;
@@ -300,18 +271,14 @@
     }
 
     .pulse-dot {
-      width: 7px;
-      height: 7px;
+      width: 7px; height: 7px;
       border-radius: 50%;
       background: #10B981;
       display: none;
       animation: pulse 2s infinite;
     }
 
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50%       { opacity: 0.5; }
-    }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.5; } }
 
     .reset-btn {
       background: transparent;
@@ -336,7 +303,7 @@
     }
 
     .result-cell {
-      padding: 28px 24px 24px;
+      padding: 24px 24px 20px;
     }
 
     .result-cell:first-child { border-right: 1.5px solid #F3F4F6; }
@@ -351,7 +318,7 @@
     }
 
     .result-value {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 800;
       color: #0F0F0F;
       letter-spacing: -0.03em;
@@ -359,7 +326,7 @@
     }
 
     .result-currency {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 700;
       color: #D97706;
       vertical-align: super;
@@ -369,243 +336,500 @@
 
     .result-sub {
       margin-top: 8px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 500;
-      color: #6B7280;
+      color: #9CA3AF;
     }
 
-    /* Responsive */
+    /* ── Target Price section ── */
+    .target-section {
+      margin-top: 28px;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    }
+
+    .target-header {
+      background: #F9FAFB;
+      padding: 12px 20px;
+      border-bottom: 1.5px solid #E5E7EB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .target-header-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+    }
+
+    .target-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .target-label-inline {
+      font-size: 12px;
+      font-weight: 600;
+      color: #6B7280;
+      white-space: nowrap;
+    }
+
+    .target-input-box {
+      position: relative;
+      width: 160px;
+    }
+
+    .target-input-box .input-prefix {
+      font-size: 13px;
+      font-weight: 700;
+      color: #9CA3AF;
+    }
+
+    .target-input {
+      width: 100%;
+      background: #FFFFFF;
+      border: 1.5px solid #E5E7EB;
+      border-radius: 8px;
+      color: #111111;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px 8px 28px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .target-input:focus { border-color: #D97706; box-shadow: 0 0 0 3px rgba(217,119,6,0.1); }
+    .target-input::placeholder { color: #C4C9D4; font-weight: 500; }
+
+    /* ── P&L result grid ── */
+    .pnl-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      background: #FFFFFF;
+    }
+
+    .pnl-cell {
+      padding: 22px 20px 18px;
+      border-right: 1.5px solid #F3F4F6;
+    }
+
+    .pnl-cell:last-child { border-right: none; }
+
+    .pnl-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #9CA3AF;
+      margin-bottom: 10px;
+    }
+
+    .pnl-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #E5E7EB;
+    }
+
+    .pnl-value.gain  { color: #16A34A; }
+    .pnl-value.loss  { color: #DC2626; }
+    .pnl-value.neutral { color: #6B7280; }
+
+    .pnl-sub {
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #9CA3AF;
+    }
+
+    /* ── Big banner ── */
+    .pnl-banner {
+      margin: 0 20px 20px;
+      padding: 14px 18px;
+      border-radius: 10px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pnl-banner.gain { background: #F0FDF4; border: 1.5px solid #86EFAC; }
+    .pnl-banner.loss { background: #FEF2F2; border: 1.5px solid #FCA5A5; }
+
+    .pnl-banner-left { display: flex; flex-direction: column; gap: 3px; }
+
+    .pnl-banner-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .pnl-banner.gain .pnl-banner-title { color: #15803D; }
+    .pnl-banner.loss .pnl-banner-title { color: #B91C1C; }
+
+    .pnl-banner-amount {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .pnl-banner.gain .pnl-banner-amount { color: #16A34A; }
+    .pnl-banner.loss .pnl-banner-amount { color: #DC2626; }
+
+    .pnl-banner-currency {
+      font-size: 15px;
+      font-weight: 700;
+      vertical-align: super;
+    }
+
+    .pnl-pill {
+      font-size: 15px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 99px;
+    }
+
+    .pnl-banner.gain .pnl-pill { background: #16A34A; color: #FFFFFF; }
+    .pnl-banner.loss .pnl-pill { background: #DC2626; color: #FFFFFF; }
+
+    /* ── Responsive ── */
     @media (max-width: 500px) {
       h1 { font-size: 26px; }
       .col-grid { grid-template-columns: 1fr 80px 1fr 38px; }
       .results-body { grid-template-columns: 1fr; }
       .result-cell:first-child { border-right: none; border-bottom: 1.5px solid #F3F4F6; }
+      .pnl-body { grid-template-columns: 1fr; }
+      .pnl-cell { border-right: none; border-bottom: 1.5px solid #F3F4F6; }
+      .pnl-cell:last-child { border-bottom: none; }
+      .target-header { flex-direction: column; align-items: flex-start; gap: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
+<div class="container">
 
-    <!-- Header -->
-    <div class="badge">Position Tool</div>
-    <h1>Stock Average <span>Calculator</span></h1>
-    <p class="subtitle">Compute weighted average price across multiple buy levels</p>
+  <!-- Header -->
+  <div class="badge">Position Tool</div>
+  <h1>Stock Average <span>Calculator</span></h1>
+  <p class="subtitle">Compute weighted average price across multiple buy levels</p>
 
-    <!-- Ticker -->
-    <div class="ticker-row">
-      <input class="ticker-input" id="tickerInput" type="text" placeholder="Symbol (e.g. RELIANCE)" maxlength="20" />
-      <span class="ticker-badge" id="tickerBadge"></span>
-    </div>
-
-    <!-- Table -->
-    <div class="col-grid table-header">
-      <span>Buy Price</span>
-      <span>Mode</span>
-      <span>Qty / Amount</span>
-      <span></span>
-    </div>
-
-    <div id="rowsContainer"></div>
-
-    <!-- Add button -->
-    <button class="add-btn" id="addBtn">
-      <span class="plus">+</span>
-      Add buy level
-      <span class="entry-count" id="entryCount">5 entries</span>
-    </button>
-
-    <!-- Results -->
-    <div class="results-card">
-      <div class="results-header">
-        <span class="results-status">
-          <span class="pulse-dot" id="pulseDot"></span>
-          <span id="statusText">Awaiting input</span>
-        </span>
-        <button class="reset-btn" id="resetBtn">↺ Reset</button>
-      </div>
-      <div class="results-body">
-        <div class="result-cell">
-          <div class="result-label">Total Invested</div>
-          <div class="result-value" id="totalInvested"><span class="result-empty">—</span></div>
-          <div class="result-sub" id="totalShares"></div>
-        </div>
-        <div class="result-cell">
-          <div class="result-label">Average Price</div>
-          <div class="result-value" id="avgPrice"><span class="result-empty">—</span></div>
-          <div class="result-sub" id="avgSub"></div>
-        </div>
-      </div>
-    </div>
-
+  <!-- Ticker -->
+  <div class="ticker-row">
+    <input class="ticker-input" id="tickerInput" type="text" placeholder="Symbol (e.g. RELIANCE)" maxlength="20" />
+    <span class="ticker-badge" id="tickerBadge"></span>
   </div>
 
-  <script>
-    const generateId = () => Math.random().toString(36).substr(2, 9);
+  <!-- Table headers -->
+  <div class="col-grid table-header">
+    <span>Buy Price</span>
+    <span>Mode</span>
+    <span>Qty / Amount</span>
+    <span></span>
+  </div>
 
-    let rows = Array.from({ length: 5 }, () => ({
-      id: generateId(), price: "", mode: "qty", qty: "", amount: ""
-    }));
+  <div id="rowsContainer"></div>
 
-    let ticker = "";
+  <!-- Add btn -->
+  <button class="add-btn" id="addBtn">
+    <span class="plus">+</span>
+    Add buy level
+    <span class="entry-count" id="entryCount">5 entries</span>
+  </button>
 
-    // ── Helpers ──────────────────────────────────────────────
-    const fmt = (n, dec = 2) =>
-      n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+  <!-- Average results card -->
+  <div class="results-card">
+    <div class="results-header">
+      <span class="results-status">
+        <span class="pulse-dot" id="pulseDot"></span>
+        <span id="statusText">Awaiting input</span>
+      </span>
+      <button class="reset-btn" id="resetBtn">↺ Reset</button>
+    </div>
+    <div class="results-body">
+      <div class="result-cell">
+        <div class="result-label">Total Invested</div>
+        <div class="result-value" id="totalInvested"><span class="result-empty">—</span></div>
+        <div class="result-sub" id="totalShares"></div>
+      </div>
+      <div class="result-cell">
+        <div class="result-label">Average Price</div>
+        <div class="result-value" id="avgPriceEl"><span class="result-empty">—</span></div>
+        <div class="result-sub" id="avgSub"></div>
+      </div>
+    </div>
+  </div>
 
-    // ── Render ───────────────────────────────────────────────
-    function render() {
-      const container = document.getElementById("rowsContainer");
-      container.innerHTML = "";
+  <!-- Target Price & P&L section -->
+  <div class="target-section">
+    <div class="target-header">
+      <span class="target-header-label">🎯 Target / Current Price</span>
+      <div class="target-input-wrap">
+        <span class="target-label-inline">Enter price</span>
+        <div class="target-input-box">
+          <span class="input-prefix">₹</span>
+          <input class="target-input" id="targetInput" type="number" placeholder="0.00" min="0" step="0.05" />
+        </div>
+      </div>
+    </div>
 
-      rows.forEach((row) => {
-        const div = document.createElement("div");
-        div.className = "col-grid entry-row fadeIn";
-        div.dataset.id = row.id;
+    <!-- 3-col mini stats -->
+    <div class="pnl-body">
+      <div class="pnl-cell">
+        <div class="pnl-label">Current Value</div>
+        <div class="pnl-value" id="currentValueEl">—</div>
+        <div class="pnl-sub" id="currentValueSub"></div>
+      </div>
+      <div class="pnl-cell">
+        <div class="pnl-label">Gain / Loss per Share</div>
+        <div class="pnl-value" id="perShareEl">—</div>
+        <div class="pnl-sub" id="perShareSub"></div>
+      </div>
+      <div class="pnl-cell">
+        <div class="pnl-label">Return %</div>
+        <div class="pnl-value" id="returnPctEl">—</div>
+        <div class="pnl-sub" id="returnPctSub"></div>
+      </div>
+    </div>
 
-        // Price cell
-        div.innerHTML = `
-          <div class="input-wrap">
-            <span class="input-prefix">₹</span>
-            <input class="avg-input price-input" type="number" placeholder="0.00"
-              value="${row.price}" min="0" step="0.05" />
-          </div>
+    <!-- Big P&L banner -->
+    <div class="pnl-banner" id="pnlBanner">
+      <div class="pnl-banner-left">
+        <div class="pnl-banner-title" id="pnlBannerTitle"></div>
+        <div class="pnl-banner-amount" id="pnlBannerAmount"></div>
+      </div>
+      <div class="pnl-pill" id="pnlBannerPill"></div>
+    </div>
+  </div>
 
-          <div class="mode-toggle">
-            <button class="mode-btn ${row.mode === 'qty' ? 'active' : ''}" data-mode="qty">Qty</button>
-            <button class="mode-btn ${row.mode === 'amount' ? 'active' : ''}" data-mode="amount">Amt</button>
-          </div>
+</div>
 
-          <div class="input-wrap">
-            ${row.mode === "amount" ? '<span class="input-prefix">₹</span>' : ""}
-            <input class="${row.mode === 'amount' ? 'avg-input' : 'avg-input-plain'} secondary-input"
-              type="number"
-              placeholder="${row.mode === 'qty' ? 'No. of shares' : 'Amount (₹)'}"
-              value="${row.mode === 'qty' ? row.qty : row.amount}"
-              min="0" step="${row.mode === 'qty' ? '1' : '100'}" />
-          </div>
+<script>
+  const generateId = () => Math.random().toString(36).substr(2, 9);
 
-          <button class="remove-btn" ${rows.length <= 1 ? "disabled" : ""}>×</button>
-        `;
+  let rows = Array.from({ length: 5 }, () => ({
+    id: generateId(), price: "", mode: "qty", qty: "", amount: ""
+  }));
 
-        // Price input
-        div.querySelector(".price-input").addEventListener("input", (e) => {
-          row.price = e.target.value;
-          updateResults();
-        });
+  let ticker = "";
 
-        // Mode buttons
-        div.querySelectorAll(".mode-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const newMode = btn.dataset.mode;
-            if (row.mode === newMode) return;
-            row.mode = newMode;
-            row.qty = "";
-            row.amount = "";
-            render();
-          });
-        });
+  const fmt = (n, dec = 2) =>
+    n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
 
-        // Secondary input
-        div.querySelector(".secondary-input").addEventListener("input", (e) => {
-          if (row.mode === "qty") row.qty = e.target.value;
-          else row.amount = e.target.value;
-          updateResults();
-        });
+  // ── Render rows ──────────────────────────────────────────
+  function render() {
+    const container = document.getElementById("rowsContainer");
+    container.innerHTML = "";
 
-        // Remove
-        div.querySelector(".remove-btn").addEventListener("click", () => {
-          if (rows.length <= 1) return;
-          rows = rows.filter((r) => r.id !== row.id);
+    rows.forEach((row) => {
+      const div = document.createElement("div");
+      div.className = "col-grid entry-row";
+      div.dataset.id = row.id;
+
+      div.innerHTML = `
+        <div class="input-wrap">
+          <span class="input-prefix">₹</span>
+          <input class="avg-input price-input" type="number" placeholder="0.00"
+            value="${row.price}" min="0" step="0.05" />
+        </div>
+        <div class="mode-toggle">
+          <button class="mode-btn ${row.mode === 'qty' ? 'active' : ''}" data-mode="qty">Qty</button>
+          <button class="mode-btn ${row.mode === 'amount' ? 'active' : ''}" data-mode="amount">Amt</button>
+        </div>
+        <div class="input-wrap">
+          ${row.mode === "amount" ? '<span class="input-prefix">₹</span>' : ""}
+          <input class="${row.mode === 'amount' ? 'avg-input' : 'avg-input-plain'} secondary-input"
+            type="number"
+            placeholder="${row.mode === 'qty' ? 'No. of shares' : 'Amount (₹)'}"
+            value="${row.mode === 'qty' ? row.qty : row.amount}"
+            min="0" step="${row.mode === 'qty' ? '1' : '100'}" />
+        </div>
+        <button class="remove-btn" ${rows.length <= 1 ? "disabled" : ""}>×</button>
+      `;
+
+      div.querySelector(".price-input").addEventListener("input", (e) => {
+        row.price = e.target.value;
+        compute();
+      });
+
+      div.querySelectorAll(".mode-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (row.mode === btn.dataset.mode) return;
+          row.mode = btn.dataset.mode;
+          row.qty = ""; row.amount = "";
           render();
         });
-
-        container.appendChild(div);
       });
 
-      document.getElementById("entryCount").textContent = `${rows.length} entries`;
-      updateResults();
+      div.querySelector(".secondary-input").addEventListener("input", (e) => {
+        if (row.mode === "qty") row.qty = e.target.value;
+        else row.amount = e.target.value;
+        compute();
+      });
+
+      div.querySelector(".remove-btn").addEventListener("click", () => {
+        if (rows.length <= 1) return;
+        rows = rows.filter((r) => r.id !== row.id);
+        render();
+      });
+
+      container.appendChild(div);
+    });
+
+    document.getElementById("entryCount").textContent = `${rows.length} entries`;
+    compute();
+  }
+
+  // ── Core compute ─────────────────────────────────────────
+  let _totalQty = 0, _totalAmount = 0, _avgPrice = 0, _hasResults = false;
+
+  function compute() {
+    const validRows = rows.filter((r) => {
+      const p = parseFloat(r.price);
+      if (!p || p <= 0) return false;
+      if (r.mode === "qty") { const q = parseFloat(r.qty); return q && q > 0; }
+      else { const a = parseFloat(r.amount); return a && a > 0; }
+    });
+
+    _totalQty = 0; _totalAmount = 0;
+    validRows.forEach((r) => {
+      const p = parseFloat(r.price);
+      if (r.mode === "qty") {
+        const q = parseFloat(r.qty); _totalQty += q; _totalAmount += p * q;
+      } else {
+        const a = parseFloat(r.amount); _totalQty += a / p; _totalAmount += a;
+      }
+    });
+
+    _avgPrice    = _totalQty > 0 ? _totalAmount / _totalQty : 0;
+    _hasResults  = validRows.length > 0;
+
+    // Status
+    document.getElementById("pulseDot").style.display    = _hasResults ? "inline-block" : "none";
+    document.getElementById("statusText").textContent     = _hasResults
+      ? `${validRows.length} entr${validRows.length === 1 ? "y" : "ies"} computed`
+      : "Awaiting input";
+
+    // Total invested
+    const totalEl  = document.getElementById("totalInvested");
+    const sharesEl = document.getElementById("totalShares");
+    if (_hasResults) {
+      totalEl.innerHTML    = `<span class="result-currency">₹</span>${fmt(_totalAmount)}`;
+      sharesEl.textContent = `${fmt(_totalQty, _totalQty % 1 === 0 ? 0 : 2)} shares total`;
+    } else {
+      totalEl.innerHTML    = `<span class="result-empty">—</span>`;
+      sharesEl.textContent = "";
     }
 
-    // ── Results ──────────────────────────────────────────────
-    function updateResults() {
-      const validRows = rows.filter((r) => {
-        const p = parseFloat(r.price);
-        if (!p || p <= 0) return false;
-        if (r.mode === "qty") { const q = parseFloat(r.qty); return q && q > 0; }
-        else { const a = parseFloat(r.amount); return a && a > 0; }
-      });
-
-      let totalQty = 0, totalAmount = 0;
-      validRows.forEach((r) => {
-        const p = parseFloat(r.price);
-        if (r.mode === "qty") {
-          const q = parseFloat(r.qty); totalQty += q; totalAmount += p * q;
-        } else {
-          const a = parseFloat(r.amount); totalQty += a / p; totalAmount += a;
-        }
-      });
-
-      const avgPrice = totalQty > 0 ? totalAmount / totalQty : 0;
-      const hasResults = validRows.length > 0;
-
-      // Status
-      document.getElementById("pulseDot").style.display = hasResults ? "inline-block" : "none";
-      document.getElementById("statusText").textContent = hasResults
-        ? `${validRows.length} entr${validRows.length === 1 ? "y" : "ies"} computed`
-        : "Awaiting input";
-
-      // Total invested
-      const totalEl = document.getElementById("totalInvested");
-      const sharesEl = document.getElementById("totalShares");
-      if (hasResults) {
-        totalEl.innerHTML = `<span class="result-currency">₹</span>${fmt(totalAmount)}`;
-        sharesEl.textContent = `${fmt(totalQty, totalQty % 1 === 0 ? 0 : 2)} shares total`;
-      } else {
-        totalEl.innerHTML = `<span class="result-empty">—</span>`;
-        sharesEl.textContent = "";
-      }
-
-      // Avg price
-      const avgEl = document.getElementById("avgPrice");
-      const avgSubEl = document.getElementById("avgSub");
-      if (hasResults) {
-        avgEl.innerHTML = `<span class="result-currency">₹</span>${fmt(avgPrice)}`;
-        avgSubEl.textContent = ticker ? `per share · ${ticker}` : "per share";
-      } else {
-        avgEl.innerHTML = `<span class="result-empty">—</span>`;
-        avgSubEl.textContent = "";
-      }
+    // Avg price
+    const avgEl  = document.getElementById("avgPriceEl");
+    const avgSub = document.getElementById("avgSub");
+    if (_hasResults) {
+      avgEl.innerHTML  = `<span class="result-currency">₹</span>${fmt(_avgPrice)}`;
+      avgSub.textContent = ticker ? `per share · ${ticker}` : "per share";
+    } else {
+      avgEl.innerHTML  = `<span class="result-empty">—</span>`;
+      avgSub.textContent = "";
     }
 
-    // ── Ticker ───────────────────────────────────────────────
-    document.getElementById("tickerInput").addEventListener("input", (e) => {
-      ticker = e.target.value.toUpperCase();
-      e.target.value = ticker;
-      const badge = document.getElementById("tickerBadge");
-      badge.textContent = ticker;
-      badge.style.display = ticker ? "inline-block" : "none";
-      updateResults();
-    });
+    // Also re-run PnL with current target
+    computePnl();
+  }
 
-    // ── Add row ──────────────────────────────────────────────
-    document.getElementById("addBtn").addEventListener("click", () => {
-      rows.push({ id: generateId(), price: "", mode: "qty", qty: "", amount: "" });
-      render();
-    });
+  // ── P&L compute ──────────────────────────────────────────
+  function computePnl() {
+    const target = parseFloat(document.getElementById("targetInput").value);
 
-    // ── Reset ────────────────────────────────────────────────
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      rows = Array.from({ length: 5 }, () => ({
-        id: generateId(), price: "", mode: "qty", qty: "", amount: ""
-      }));
-      ticker = "";
-      document.getElementById("tickerInput").value = "";
-      document.getElementById("tickerBadge").style.display = "none";
-      render();
-    });
+    const curValEl    = document.getElementById("currentValueEl");
+    const curValSub   = document.getElementById("currentValueSub");
+    const perShareEl  = document.getElementById("perShareEl");
+    const perShareSub = document.getElementById("perShareSub");
+    const retPctEl    = document.getElementById("returnPctEl");
+    const retPctSub   = document.getElementById("returnPctSub");
+    const banner      = document.getElementById("pnlBanner");
+    const bannerTitle = document.getElementById("pnlBannerTitle");
+    const bannerAmt   = document.getElementById("pnlBannerAmount");
+    const bannerPill  = document.getElementById("pnlBannerPill");
 
-    // ── Init ─────────────────────────────────────────────────
+    if (!_hasResults || !target || target <= 0) {
+      curValEl.textContent   = "—"; curValEl.className   = "pnl-value";
+      perShareEl.textContent = "—"; perShareEl.className = "pnl-value";
+      retPctEl.textContent   = "—"; retPctEl.className   = "pnl-value";
+      curValSub.textContent = perShareSub.textContent = retPctSub.textContent = "";
+      banner.style.display = "none";
+      return;
+    }
+
+    const currentValue = target * _totalQty;
+    const pnlAmount    = currentValue - _totalAmount;
+    const pnlPerShare  = target - _avgPrice;
+    const pnlPct       = (_totalAmount > 0) ? (pnlAmount / _totalAmount) * 100 : 0;
+    const isGain       = pnlAmount >= 0;
+    const cls          = isGain ? "gain" : "loss";
+    const sign         = isGain ? "+" : "";
+
+    // Current value
+    curValEl.className   = `pnl-value neutral`;
+    curValEl.innerHTML   = `<span style="font-size:14px;font-weight:700;color:#9CA3AF;vertical-align:super">₹</span>${fmt(currentValue)}`;
+    curValSub.textContent = `at ₹${fmt(target)} / share`;
+
+    // Per share
+    perShareEl.className   = `pnl-value ${cls}`;
+    perShareEl.innerHTML   = `${sign}<span style="font-size:14px;font-weight:700;vertical-align:super">₹</span>${fmt(Math.abs(pnlPerShare))}`;
+    perShareSub.textContent = isGain ? "profit per share" : "loss per share";
+
+    // Return %
+    retPctEl.className   = `pnl-value ${cls}`;
+    retPctEl.textContent = `${sign}${fmt(Math.abs(pnlPct))}%`;
+    retPctSub.textContent = isGain ? "total return" : "total drawdown";
+
+    // Banner
+    banner.className      = `pnl-banner ${cls}`;
+    banner.style.display  = "flex";
+    bannerTitle.textContent = isGain ? "▲ Total Gain on Investment" : "▼ Total Loss on Investment";
+    bannerAmt.innerHTML   = `${sign}<span class="pnl-banner-currency">₹</span>${fmt(Math.abs(pnlAmount))}`;
+    bannerPill.textContent = `${sign}${fmt(Math.abs(pnlPct))}%`;
+  }
+
+  // ── Ticker ───────────────────────────────────────────────
+  document.getElementById("tickerInput").addEventListener("input", (e) => {
+    ticker = e.target.value.toUpperCase();
+    e.target.value = ticker;
+    const badge = document.getElementById("tickerBadge");
+    badge.textContent  = ticker;
+    badge.style.display = ticker ? "inline-block" : "none";
+    compute();
+  });
+
+  // ── Target input ─────────────────────────────────────────
+  document.getElementById("targetInput").addEventListener("input", computePnl);
+
+  // ── Add row ──────────────────────────────────────────────
+  document.getElementById("addBtn").addEventListener("click", () => {
+    rows.push({ id: generateId(), price: "", mode: "qty", qty: "", amount: "" });
     render();
-  </script>
+  });
+
+  // ── Reset ────────────────────────────────────────────────
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    rows = Array.from({ length: 5 }, () => ({ id: generateId(), price: "", mode: "qty", qty: "", amount: "" }));
+    ticker = "";
+    document.getElementById("tickerInput").value  = "";
+    document.getElementById("tickerBadge").style.display = "none";
+    document.getElementById("targetInput").value  = "";
+    render();
+  });
+
+  // ── Init ─────────────────────────────────────────────────
+  render();
+</script>
 </body>
 </html>
